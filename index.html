@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Константин | Веб-разработка на заказ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            background: #0a0f18;
+            position: relative;
+            color: #eef2ff;
+            line-height: 1.5;
+            padding: 1.5rem;
+        }
+
+        /* Блочный фон (не размытый, просто подложка) */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('background.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            filter: blur(8px) brightness(0.5);
+            transform: scale(1.05);
+            z-index: -2;
+        }
+
+        /* Дополнительная тёмная вуаль */
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            backdrop-filter: blur(2px);
+        }
+
+        /* Карточка профиля (центральный блок) */
+        .profile-card {
+            background: rgba(20, 28, 38, 0.85);
+            backdrop-filter: blur(14px);
+            border-radius: 2.5rem;
+            padding: 2rem 2rem 2rem 2rem;
+            margin-bottom: 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.5);
+            transition: all 0.2s ease;
+        }
+
+        .profile-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* Аватар-заглушка (можно заменить на фото) */
+        .avatar {
+            width: 110px;
+            height: 110px;
+            background: linear-gradient(135deg, #3b82f6, #9333ea);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+        .avatar span {
+            font-size: 3.2rem;
+            font-weight: 500;
+            color: white;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #fff, #a5c9ff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .badge-stack {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin: 1rem 0 1rem 0;
+        }
+
+        .badge {
+            background: rgba(59,130,246,0.2);
+            border: 1px solid rgba(59,130,246,0.5);
+            border-radius: 60px;
+            padding: 0.4rem 1.2rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            backdrop-filter: blur(4px);
+        }
+
+        .badge span {
+            color: #90cdf4;
+            font-weight: 700;
+        }
+
+        .bio {
+            max-width: 580px;
+            margin: 0.75rem 0;
+            color: #cdd9ff;
+            font-size: 1rem;
+        }
+
+        .price-min {
+            margin-top: 1rem;
+            background: rgba(0,0,0,0.5);
+            border-radius: 60px;
+            display: inline-block;
+            padding: 0.4rem 1.6rem;
+            border-left: 3px solid #facc15;
+        }
+        .price-min p {
+            font-size: 0.9rem;
+            letter-spacing: 0.3px;
+        }
+        .price-min strong {
+            color: #facc15;
+            font-size: 1.2rem;
+        }
+
+        /* Секция цен (расценки) */
+        .section-title {
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            letter-spacing: -0.3px;
+        }
+        .pricing-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+        }
+        .price-card {
+            background: rgba(15, 23, 36, 0.8);
+            backdrop-filter: blur(16px);
+            border-radius: 1.8rem;
+            padding: 1.6rem 1.8rem;
+            width: 280px;
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: transform 0.2s ease, border-color 0.2s;
+            box-shadow: 0 15px 35px -12px black;
+        }
+        .price-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(59,130,246,0.5);
+            background: rgba(20, 30, 45, 0.85);
+        }
+        .price-card h3 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            border-left: 3px solid #3b82f6;
+            padding-left: 0.9rem;
+        }
+        .price {
+            font-size: 2rem;
+            font-weight: 800;
+            margin: 0.8rem 0;
+            color: #e2e8ff;
+        }
+        .price span {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: #9ca3af;
+        }
+        .desc-list {
+            list-style: none;
+            margin: 1rem 0;
+        }
+        .desc-list li {
+            margin: 0.6rem 0;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .desc-list li::before {
+            content: "▹";
+            color: #3b82f6;
+            font-size: 0.8rem;
+        }
+
+        /* Кнопка связи */
+        .contact-block {
+            text-align: center;
+            margin: 2rem 0 1rem;
+        }
+        .telegram-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: #1e2a3e;
+            padding: 0.9rem 2.2rem;
+            border-radius: 60px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            text-decoration: none;
+            border: 1px solid rgba(69, 143, 255, 0.5);
+            transition: all 0.25s;
+            backdrop-filter: blur(8px);
+        }
+        .telegram-btn:hover {
+            background: #2b3b54;
+            border-color: #3b82f6;
+            transform: scale(1.02);
+            box-shadow: 0 6px 14px rgba(0, 100, 255, 0.2);
+        }
+        .telegram-icon {
+            font-size: 1.4rem;
+        }
+        .footer-note {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #9aa7c4;
+            margin-top: 2rem;
+        }
+        hr {
+            border-color: rgba(255,255,255,0.1);
+            max-width: 200px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 720px) {
+            body {
+                padding: 1rem;
+            }
+            .profile-card {
+                padding: 1.5rem;
+            }
+            h1 {
+                font-size: 1.7rem;
+            }
+            .price-card {
+                width: 100%;
+                max-width: 340px;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+            .badge-stack {
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Центральный блок с фото (картинка фона размытая) -->
+    <div class="profile-card">
+        <div class="profile-inner">
+            <div class="avatar">
+                <span>К</span>
+            </div>
+            <h1>Константин</h1>
+            <div class="badge-stack">
+                <div class="badge">🎨 Frontend · <span>1 год</span></div>
+                <div class="badge">⚙️ Backend · <span>7 месяцев</span></div>
+                <div class="badge">💻 Сайты на заказ</div>
+            </div>
+            <div class="bio">
+                Создаю современные, быстрые и адаптивные веб-проекты. От лендинга до интернет-магазина. Индивидуальный подход, чистота кода, работа под ключ.
+            </div>
+            <div class="price-min">
+                <p> Стартовая цена для небольших задач — <strong>1 500 ₽</strong></p>
+                <p style="font-size:0.7rem;">(обсуждаем проект — называю честную цену)</p>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="section-title">💵 Расценки на мои услуги</h2>
+    <div class="pricing-grid">
+        <!-- Карточка 1 -->
+        <div class="price-card">
+            <h3>Landing page</h3>
+            <div class="price">от 1 500 <span>₽</span></div>
+            <ul class="desc-list">
+                <li>Адаптив под телефон/пк</li>
+                <li>Формы связи, карта, кнопки</li>
+                <li>Чистый HTML/CSS/JS</li>
+                <li>До 5 блоков</li>
+            </ul>
+        </div>
+        <!-- Карточка 2 -->
+        <div class="price-card">
+            <h3>Многостраничный</h3>
+            <div class="price">от 4 500 <span>₽</span></div>
+            <ul class="desc-list">
+                <li>3-5 страниц (каталог, услуги)</li>
+                <li>Слайдеры, табы, анимации</li>
+                <li>Адаптивная верстка</li>
+                <li>Базовая SEO-оптимизация</li>
+            </ul>
+        </div>
+        <!-- Карточка 3 -->
+        <div class="price-card">
+            <h3>Интернет-магазин</h3>
+            <div class="price">от 7 000 <span>₽</span></div>
+            <ul class="desc-list">
+                <li>Карточки товаров, фильтры</li>
+                <li>Корзина / заказы (js + бэк)</li>
+                <li>Интеграция с Telegram/почтой</li>
+                <li>Админ-панель (начальный уровень)</li>
+            </ul>
+        </div>
+        <div class="price-card">
+            <h3>Доработки / фиксы</h3>
+            <div class="price">от 800 <span>₽/час</span></div>
+            <ul class="desc-list">
+                <li>Правки верстки, баги</li>
+                <li>Скорость загрузки</li>
+                <li>Адаптив под экраны</li>
+                <li>Консультация по коду</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="contact-block">
+        <a href="https://t.me/nerazvivaemiyscca" target="_blank" rel="noopener noreferrer" class="telegram-btn">
+            <span class="telegram-icon"></span> Написать в Telegram
+        </a>
+        <p style="margin-top: 1rem; font-size: 0.85rem;">@nerazvivaemiyscca — всегда на связи</p>
+    </div>
+    <hr>
+    <div class="footer-note">
+        Разрабатываю сайты, которые работают и приносят результат. Честные сроки, поддержка после сдачи.
+    </div>
+</div>
+</body>
+</html>
